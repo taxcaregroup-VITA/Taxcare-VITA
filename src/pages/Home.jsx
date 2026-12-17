@@ -4,6 +4,8 @@ import {
   DollarSign, Flag, Calendar, Clock, Check, FileText,
 } from "lucide-react";
 import { INCOME_GUIDELINE } from "../data/site";
+import LocationCard from "../components/LocationCard";
+import { activeLocations } from "../data/locations";
 
 const LOCATOR = "https://freetaxassistance.for.irs.gov/s/sitelocator";
 
@@ -31,6 +33,7 @@ const steps = [
 const HERO_PHOTO = "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=80&auto=format&fit=crop";
 
 export default function Home() {
+  const locations = activeLocations();
   return (
     <>
       {/* Hero */}
@@ -126,6 +129,26 @@ export default function Home() {
           ))}
         </ol>
       </section>
+
+      {/* In-person locations (edit src/data/locations.js) */}
+      {locations.length > 0 && (
+        <section className="bg-gray-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+            <h2 className="text-3xl md:text-5xl font-extrabold text-center mb-4">Get Help In Person</h2>
+            <p className="text-center text-gray-600 mb-12 max-w-2xl mx-auto">
+              Prefer to meet a volunteer? Drop off with us in person. We scan your documents on the spot, and you take your originals home.
+            </p>
+            <div className={`grid gap-6 ${locations.length > 1 ? "md:grid-cols-2" : "max-w-xl mx-auto"}`}>
+              {locations.map((loc) => (
+                <LocationCard key={loc.id} loc={loc} />
+              ))}
+            </div>
+            <p className="text-center mt-8">
+              <Link to="/locations" className="underline text-emerald-800 font-medium">What to expect and what to bring</Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Call to action */}
       <section className="bg-emerald-800 text-white">
