@@ -20,7 +20,7 @@ const faqs = [
   },
   {
     q: "Do I need to visit a location?",
-    a: <>No. Everything is virtual. After the online intake, you book a 30-minute Zoom or Google Meet appointment where a volunteer confirms your identity and goes over your answers. Then you upload your documents and sign through our secure portal.</>,
+    a: <>No. You can do everything online: after the online intake, you book a 30-minute Zoom or Google Meet appointment where a volunteer confirms your identity and goes over your answers, then you upload your documents and sign through our secure portal. If you'd rather meet a volunteer, you can also <Link to="/locations" className="underline text-emerald-800">drop off in person</Link>.</>,
   },
   {
     q: "What should I have ready?",

@@ -1,3 +1,4 @@
+import { activeLocations } from "./data/locations";
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -78,12 +79,12 @@ export default function Layout({ children }) {
               The TaxCare Group
             </div>
             <p className="text-sm text-emerald-100/80 max-w-xs">
-              Free tax preparation by IRS-certified volunteers, completed securely from home.
+              Free tax preparation by IRS-certified volunteers, in person or from home.
             </p>
           </div>
           <nav className="space-y-2 text-sm" aria-label="Footer">
             <p className="font-semibold text-white">Explore</p>
-            {[...navItems, { name: "Get Started", to: "/get-started" }, { name: "What to Have Ready", to: "/documents" }, { name: "Book an Appointment", to: "/schedule" }, { name: "Your Rights", to: "/rights" }, { name: "Privacy Policy", to: "/privacy" }].map((item) => (
+            {[...navItems, { name: "Get Started", to: "/get-started" }, { name: "What to Have Ready", to: "/documents" }, { name: "Book an Appointment", to: "/schedule" }, { name: "Get Help In Person", to: "/locations" }, { name: "Your Rights", to: "/rights" }, { name: "Privacy Policy", to: "/privacy" }].map((item) => (
               <Link key={item.to} to={item.to} className="block text-emerald-100/80 hover:text-white">
                 {item.name}
               </Link>
@@ -91,6 +92,11 @@ export default function Layout({ children }) {
           </nav>
           <div className="space-y-2 text-sm">
             <p className="font-semibold text-white">Need help in person?</p>
+            {activeLocations().map((loc) => (
+              <Link key={loc.id} to="/locations" className="block text-emerald-100/80 hover:text-white">
+                {loc.name}, {loc.address.at(-1)}
+              </Link>
+            ))}
             <a href="https://freetaxassistance.for.irs.gov/s/sitelocator" target="_blank" rel="noreferrer" className="block text-emerald-100/80 hover:text-white underline">
               Find an IRS free tax help site near you
             </a>
