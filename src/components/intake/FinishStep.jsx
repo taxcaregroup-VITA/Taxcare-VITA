@@ -2,6 +2,8 @@
 import { useState, useEffect } from "react";
 import { screenScope } from "../../data/scope";
 import { bookingUrl } from "../../config";
+import { activeLocations } from "../../data/locations";
+import LocationCard from "../LocationCard";
 // The PDF library is large, so it loads only when a form is actually generated.
 const loadFiller = () => import("../../pdf/fill13614C").then((m) => m.fill13614C);
 const load14446 = () => import("../../pdf/fill14446").then((m) => m.fill14446);
@@ -34,6 +36,9 @@ export default function FinishStep({ formData, onEdit }) {
   const [state, setState] = useState({ phase: "idle" }); // idle | sending | sent | error
   const [downloading, setDownloading] = useState(false);
   const [downloading14446, setDownloading14446] = useState(false);
+  const locations = activeLocations();
+  // How the taxpayer will finish: "in-person" (drop off at a location) or "online" (video call + portal).
+  const [finishBy, setFinishBy] = useState(locations.length ? "" : "online");
   const p = formData.personal || {};
   const name = [p.firstName, p.lastName].filter(Boolean).join(" ");
 
@@ -92,7 +97,7 @@ export default function FinishStep({ formData, onEdit }) {
       const body = new FormData();
       body.append("pdf", new Blob([staffPdf], { type: "application/pdf" }), "13614-C.pdf");
       body.append("reference", reference);
-      body.append("summary", JSON.stringify({ reference, submittedAt, scope, formData }));
+      body.append("summary", JSON.stringify({ reference, submittedAt, scope, finishBy, formData }));
       body.append("website", ""); // spam trap; real visitors never fill this
       const res = await fetch("/api/submit", { method: "POST", body });
       const json = await res.json().catch(() => ({}));
@@ -137,6 +142,47 @@ export default function FinishStep({ formData, onEdit }) {
     </a>
   ) : null;
   const joint = p.maritalStatus === "married";
+
+  if (state.phase === "sent" && finishBy === "in-person") {
+    return (
+      <div className="space-y-6">
+        <h2 className="text-2xl font-bold text-emerald-800">Thank you{p.firstName ? `, ${p.firstName}` : ""}! You're checked in.</h2>
+        <p className="text-gray-700">
+          Your reference number is <strong className="font-mono">{state.reference}</strong>. Bring it with you, on your phone or written down.
+        </p>
+        <div className={`grid gap-4 ${locations.length > 1 ? "md:grid-cols-2" : ""}`}>
+          {locations.map((loc) => (
+            <LocationCard key={loc.id} loc={loc} />
+          ))}
+        </div>
+        <div className="space-y-3 text-gray-700">
+          <p><strong>Bring with you:</strong></p>
+          <ul className="list-disc ml-6 space-y-1">
+            <li>Photo ID{joint ? " for both spouses (both of you should come)" : ""}</li>
+            <li>Social Security cards or ITIN letters for everyone on your return</li>
+            <li>All your tax forms (W-2s, 1099s and others). <a href="/documents" className="underline text-emerald-800">See the full list</a>.</li>
+            <li>Your phone and the email address you check</li>
+          </ul>
+          <p><strong>What happens next:</strong></p>
+          <ol className="list-decimal ml-6 space-y-2">
+            <li>At your visit, a volunteer checks your ID, goes over your answers with you, and has you sign Form 14446, the IRS consent form for drop-off service.</li>
+            <li>We help you set up your secure TaxSlayer account on your phone and scan your documents into it. You take your originals home.</li>
+            <li>A volunteer prepares your return, and a second volunteer reviews it.</li>
+            <li>You review and sign your return in the portal, or come back to sign in person, and we e-file it.</li>
+          </ol>
+          <p className="text-sm">
+            Can't make it in person after all? <a href="/contact" className="underline text-emerald-800">Contact us</a> with your reference number and we'll set up an online appointment instead.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {downloadButton}
+          <a href="/" className="px-6 py-3 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700">
+            Back to Home
+          </a>
+        </div>
+      </div>
+    );
+  }
 
   if (state.phase === "sent") {
     return (
@@ -217,16 +263,52 @@ export default function FinishStep({ formData, onEdit }) {
             </h3>
             {scope.status === "review" && (
               <>
-                <p>A volunteer will go over these items with you at your appointment:</p>
+                <p>A volunteer will go over these items with you at your visit or appointment:</p>
                 <ul className="list-disc ml-6">{scope.hits.map((h) => <li key={h.id}>{h.text}</li>)}</ul>
               </>
             )}
           </div>
 
-          <p className="text-gray-700">
-            Next, you'll book a 30-minute video appointment where a volunteer confirms your identity, goes over your answers, and explains
-            the IRS consent form for virtual help (Form 14446). After that, you sign the form and upload your documents in our secure portal.
-          </p>
+          {locations.length > 0 ? (
+            <fieldset className="space-y-3">
+              <legend className="font-semibold text-gray-900 mb-1">How would you like to finish your return?</legend>
+              {[
+                {
+                  value: "in-person",
+                  title: `In person at ${locations.map((l) => l.name).join(" or ")}`,
+                  text: "Bring your ID and documents. A volunteer checks your ID, scans your documents, and you take your originals home.",
+                },
+                {
+                  value: "online",
+                  title: "Online, with a 30-minute video call",
+                  text: "A volunteer checks your ID on Zoom or Google Meet. Then you sign and upload your documents in our secure portal.",
+                },
+              ].map((o) => (
+                <label
+                  key={o.value}
+                  className={`flex items-start gap-3 rounded-xl border p-4 cursor-pointer ${finishBy === o.value ? "border-emerald-500 bg-emerald-50" : "border-gray-200"}`}
+                >
+                  <input
+                    type="radio"
+                    name="finishBy"
+                    value={o.value}
+                    checked={finishBy === o.value}
+                    onChange={() => setFinishBy(o.value)}
+                    className="mt-1 h-4 w-4 accent-emerald-600"
+                  />
+                  <span>
+                    <span className="block font-medium text-gray-900">{o.title}</span>
+                    <span className="block text-sm text-gray-600">{o.text}</span>
+                  </span>
+                </label>
+              ))}
+            </fieldset>
+          ) : (
+            <p className="text-gray-700">
+              Next, you'll book a 30-minute video appointment where a volunteer confirms your identity, goes over your answers, and explains
+              the IRS consent form for virtual help (Form 14446). After that, you sign the form and upload your documents in our secure portal.
+            </p>
+          )}
 
           <div className="space-y-4">
             <label className="flex items-start gap-3">
@@ -248,7 +330,7 @@ export default function FinishStep({ formData, onEdit }) {
               <button
                 type="button"
                 onClick={submit}
-                disabled={!agree || state.phase === "sending"}
+                disabled={!agree || !finishBy || state.phase === "sending"}
                 className="px-6 py-3 rounded-lg bg-emerald-600 text-white font-semibold hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {state.phase === "sending" ? "Sending…" : "Submit my intake"}

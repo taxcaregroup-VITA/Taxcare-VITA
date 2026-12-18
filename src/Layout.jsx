@@ -79,7 +79,7 @@ export default function Layout({ children }) {
               The TaxCare Group
             </div>
             <p className="text-sm text-emerald-100/80 max-w-xs">
-              Free tax preparation by IRS-certified volunteers, completed securely from home.
+              Free tax preparation by IRS-certified volunteers, in person or from home.
             </p>
           </div>
           <nav className="space-y-2 text-sm" aria-label="Footer">

@@ -26,7 +26,7 @@ const eligibility = [
 const steps = [
   { title: "Answer a few questions", text: "Complete the IRS intake form online. It takes about 15 minutes." },
   { title: "We confirm we can help", text: "Your answers are checked right away against what our volunteers are certified to prepare." },
-  { title: "File with a volunteer", text: "An IRS-certified volunteer prepares your return and reviews it with you." },
+  { title: "Finish in person or online", text: "Drop off at our location, or meet a volunteer by video. An IRS-certified volunteer prepares your return and reviews it with you." },
 ];
 
 // Hero photo: Unsplash (free to use under the Unsplash License), served from Unsplash's image CDN.
@@ -53,9 +53,15 @@ export default function Home() {
               >
                 Get Started <ArrowRight className="h-5 w-5" aria-hidden="true" />
               </Link>
-              <a href={LOCATOR} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-emerald-100 underline underline-offset-4 hover:text-white">
-                <MapPin className="h-5 w-5" aria-hidden="true" /> Find In-Person Help
-              </a>
+              {locations.length > 0 ? (
+                <Link to="/locations" className="inline-flex items-center gap-2 text-emerald-100 underline underline-offset-4 hover:text-white">
+                  <MapPin className="h-5 w-5" aria-hidden="true" /> Get Help In Person
+                </Link>
+              ) : (
+                <a href={LOCATOR} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-emerald-100 underline underline-offset-4 hover:text-white">
+                  <MapPin className="h-5 w-5" aria-hidden="true" /> Find In-Person Help
+                </a>
+              )}
             </div>
           </div>
 
