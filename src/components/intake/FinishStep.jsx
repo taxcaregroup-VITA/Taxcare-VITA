@@ -38,7 +38,11 @@ export default function FinishStep({ formData, onEdit }) {
   const [downloading14446, setDownloading14446] = useState(false);
   const locations = activeLocations();
   // How the taxpayer will finish: "in-person" (drop off at a location) or "online" (video call + portal).
-  const [finishBy, setFinishBy] = useState(locations.length ? "" : "online");
+  // This intake is now the online path (people who want to come in person choose that on Get Started), so the
+  // in-person choice is off. Set OFFER_IN_PERSON_CHOICE to true to ask again at the end of the intake.
+  const OFFER_IN_PERSON_CHOICE = false;
+  const askFinishBy = OFFER_IN_PERSON_CHOICE && locations.length > 0;
+  const [finishBy, setFinishBy] = useState(askFinishBy ? "" : "online");
   const p = formData.personal || {};
   const name = [p.firstName, p.lastName].filter(Boolean).join(" ");
 
@@ -197,7 +201,7 @@ export default function FinishStep({ formData, onEdit }) {
             <li>
               {bookButton
                 ? "Book your 30-minute video appointment (Zoom or Google Meet) with the button below. Your reference number is filled in for you."
-                : "A volunteer will contact you, usually within one business day, to schedule your 30-minute video appointment (Zoom or Google Meet)."}
+                : "A volunteer will contact you, within 1–2 business days to schedule your 30-minute video appointment (Zoom or Google Meet)."}
             </li>
             <li>
               At your appointment, a volunteer confirms your identity, goes over your answers, and explains Form 14446, the IRS consent form for
@@ -263,13 +267,13 @@ export default function FinishStep({ formData, onEdit }) {
             </h3>
             {scope.status === "review" && (
               <>
-                <p>A volunteer will go over these items with you at your visit or appointment:</p>
+                <p>A volunteer will go over these items with you at your appointment:</p>
                 <ul className="list-disc ml-6">{scope.hits.map((h) => <li key={h.id}>{h.text}</li>)}</ul>
               </>
             )}
           </div>
 
-          {locations.length > 0 ? (
+          {askFinishBy ? (
             <fieldset className="space-y-3">
               <legend className="font-semibold text-gray-900 mb-1">How would you like to finish your return?</legend>
               {[
@@ -307,6 +311,9 @@ export default function FinishStep({ formData, onEdit }) {
             <p className="text-gray-700">
               Next, you'll book a 30-minute video appointment where a volunteer confirms your identity, goes over your answers, and explains
               the IRS consent form for virtual help (Form 14446). After that, you sign the form and upload your documents in our secure portal.
+              {locations.length > 0 && (
+                <> Prefer to come in person instead? <a href="/locations" className="underline text-emerald-800">See our location</a>.</>
+              )}
             </p>
           )}
 

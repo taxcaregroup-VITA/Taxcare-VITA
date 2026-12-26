@@ -6,7 +6,7 @@ export default function About() {
       <h1 className="text-3xl md:text-4xl font-extrabold">About The TaxCare Group</h1>
       <p className="text-lg text-gray-700">
         The TaxCare Group, Inc. is a nonprofit that provides free tax preparation through the IRS Volunteer Income Tax Assistance
-        (VITA) program. Our IRS-certified volunteers help individuals and families file accurately, safely, and from home.
+        (VITA) program. Our IRS-certified volunteers help individuals and families file accurately and safely, online from home or in person at our location.
       </p>
       <p className="text-lg text-gray-700">
         We focus on low- to moderate-income taxpayers, seniors, people with disabilities, and taxpayers who need language assistance.

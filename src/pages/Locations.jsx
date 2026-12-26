@@ -5,8 +5,17 @@ import LocationCard from "../components/LocationCard";
 import { activeLocations } from "../data/locations";
 import { SITE_LOCATOR } from "../data/site";
 
-const visit = [
-  "Check in at our table. If you joined the line or booked a time online, just give us your name.",
+const checkIn = (locs) => {
+  const line = locs.some((l) => l.queueUrl);
+  const booking = locs.some((l) => l.bookingUrl);
+  if (line && booking) return "Check in when you arrive: join the line on your phone by scanning the QR code at our table, or give us your name if you booked a time. We'll let you know when it's your turn.";
+  if (line) return "Check in when you arrive: join the line on your phone by scanning the QR code at our table, or ask a volunteer to add you. We'll let you know when it's your turn.";
+  if (booking) return "Check in at our table. If you booked a time, just give us your name.";
+  return "Check in at our table when you arrive.";
+};
+
+const visitSteps = (locs) => [
+  checkIn(locs),
   "A volunteer checks your photo ID and the Social Security cards or ITIN letters for everyone on your return.",
   "You fill out the IRS intake form and sign the IRS consent form for drop-off service.",
   "We scan your tax documents into our secure system, and you take all your originals home. We don't keep any paper.",
@@ -15,6 +24,7 @@ const visit = [
 
 export default function Locations() {
   const locations = activeLocations();
+  const visit = visitSteps(locations);
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-12">
       <div className="space-y-3">
