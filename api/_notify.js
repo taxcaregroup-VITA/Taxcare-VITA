@@ -36,7 +36,8 @@ export async function sendAlert(subject, text) {
 
 const LABEL = { in: "In scope", review: "Needs review", out: "Out of scope" };
 
-export function intakeAlert({ reference, scope, folder }) {
+export function intakeAlert({ reference, scope, folder, finishBy }) {
+  const inPerson = finishBy === "in-person";
   const reasons = (scope.hits || []).map((h) => `- ${h.level === "out" ? "Out" : "Review"}: ${h.text}`);
   const subject = `New intake ${reference}: ${LABEL[scope.status]}`;
   const text = [
@@ -44,9 +45,12 @@ export function intakeAlert({ reference, scope, folder }) {
     ``,
     `Reference: ${reference}`,
     `Screening: ${LABEL[scope.status]}`,
+    `Finishing: ${inPerson ? "In person (drop-off)" : "Online (video call)"}`,
     ...(reasons.length ? [``, `Items to check:`, ...reasons] : []),
     ``,
-    `Watch for the taxpayer's Calendly booking for this reference number.`,
+    inPerson
+      ? `The taxpayer plans to come to the drop-off location with this reference number.`
+      : `Watch for the taxpayer's Calendly booking for this reference number.`,
     `To open it: Vercel → taxcare-groups-projects → Storage → taxcare-intakes → Browser → ${folder}`,
     ``,
     `This email has no taxpayer details by design. Please don't reply with or forward taxpayer information.`,

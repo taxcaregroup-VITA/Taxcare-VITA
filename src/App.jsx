@@ -9,6 +9,7 @@ import GetStarted from "./pages/GetStarted";
 import Schedule from "./pages/Schedule";
 import Review from "./pages/Review";
 import Documents from "./pages/Documents";
+import Locations from "./pages/Locations";
 import Rights from "./pages/Rights";
 import IntakeForm from "./components/intake/IntakeForm";
 
@@ -30,6 +31,7 @@ export default function App() {
           <Route path="/review" element={<Review />} />
           <Route path="/documents" element={<Documents />} />
           <Route path="/rights" element={<Rights />} />
+          <Route path="/locations" element={<Locations />} />
         </Routes>
       </Layout>
     </BrowserRouter>

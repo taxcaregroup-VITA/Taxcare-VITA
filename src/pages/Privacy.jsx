@@ -1,3 +1,5 @@
+import { usesGetYourRefund } from "../config";
+
 export default function Privacy() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-8">
@@ -24,6 +26,10 @@ export default function Privacy() {
         <ul className="list-disc ml-6 space-y-2 text-gray-700">
           <li>Intakes are sent over an encrypted connection and stored in private storage with no public link. Only authorized TaxCare Group staff can open them.</li>
           <li>Documents and signatures are exchanged through the IRS-provided TaxSlayer software and its secure customer portal. Video appointments are not recorded.</li>
+          {usesGetYourRefund && (
+            <li>If you file online through GetYourRefund, your information and documents are kept in GetYourRefund's secure system, run by Code for America under its own privacy policy. Our volunteers work on your return there.</li>
+          )}
+          <li>Documents you bring in person are scanned into secure tax software, and the originals go home with you. We don't keep paper copies.</li>
           <li>Volunteers follow IRS privacy and security rules for VITA sites (IRS Publication 4299).</li>
           <li>Please don't email or text us tax documents.</li>
         </ul>

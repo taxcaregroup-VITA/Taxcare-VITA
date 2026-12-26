@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { INCOME_GUIDELINE, SITE_LOCATOR } from "../data/site";
+import { usesGetYourRefund } from "../config";
 
 const faqs = [
   {
@@ -12,7 +13,7 @@ const faqs = [
   },
   {
     q: "What kinds of returns can you prepare?",
-    a: <>Our volunteers hold the IRS Basic certification, which covers most wage, retirement, Social Security and unemployment income, and common credits like the earned income and child tax credits. Self-employment, selling stocks or a home, rental income, health savings accounts and Marketplace insurance (Form 1095-A) are outside what we can prepare. The online intake tells you right away.</>,
+    a: <>Our volunteers hold the IRS Basic certification, which covers most wage, retirement, Social Security and unemployment income, and common credits like the earned income and child tax credits. Self-employment, selling stocks or a home, rental income, health savings accounts and Marketplace insurance (Form 1095-A) are outside what we can prepare. We'll let you know before we start.</>,
   },
   {
     q: "What if my return is outside your scope?",
@@ -20,7 +21,9 @@ const faqs = [
   },
   {
     q: "Do I need to visit a location?",
-    a: <>No. Everything is virtual. After the online intake, you book a 30-minute Zoom or Google Meet appointment where a volunteer confirms your identity and goes over your answers. Then you upload your documents and sign through our secure portal.</>,
+    a: usesGetYourRefund
+      ? <>No. You can file online from home through GetYourRefund, our secure filing partner run by Code for America. You upload photos of your documents and sign online, and a volunteer contacts you by phone or secure message with any questions. If you'd rather meet us, you can <Link to="/locations" className="underline text-emerald-800">drop off in person</Link>.</>
+      : <>No. You can do everything online: after the online intake, you book a 30-minute Zoom or Google Meet appointment where a volunteer confirms your identity and goes over your answers, then you upload your documents and sign through our secure portal. If you'd rather meet a volunteer, you can also <Link to="/locations" className="underline text-emerald-800">drop off in person</Link>.</>,
   },
   {
     q: "What should I have ready?",
