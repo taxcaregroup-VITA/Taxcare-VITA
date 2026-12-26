@@ -15,12 +15,12 @@ export const LOCATIONS = [
     name: "Clarkston Library",
     host: "DeKalb County Public Library",
     address: ["951 N. Indian Creek Drive", "Clarkston, GA 30021"],
-    season: "February 2 – April 13, 2027",
-    // Our drop-off days and hours at this location.
-    schedule: [
-      { days: "Tuesdays", hours: "3:00 – 7:00 p.m." },
-      { days: "Thursdays and Fridays", hours: "10:00 a.m. – 2:00 p.m." },
-    ],
+    season: "Opening February 2027",
+    // Our drop-off days and hours at this location. Waiting on the library's final approval; once it's in, replace the
+    // empty list with these lines and set season to "February 2 – April 13, 2027":
+    //   { days: "Tuesdays", hours: "3:00 – 7:00 p.m." },
+    //   { days: "Thursdays and Fridays", hours: "10:00 a.m. – 2:00 p.m." },
+    schedule: [],
     // "walk-in", "appointment" or "both"; leave "" until decided and the line is hidden.
     visits: "walk-in",
     queueUrl: "",
