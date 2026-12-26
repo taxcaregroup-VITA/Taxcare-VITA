@@ -23,7 +23,7 @@ export const LOCATIONS = [
     schedule: [],
     // "walk-in", "appointment" or "both"; leave "" until decided and the line is hidden.
     visits: "walk-in",
-    queueUrl: "",
+    queueUrl: "https://track.lightqueue.com/s/1ebe9faa-8a67-4cee-9d95-183ccedba8f7",
     bookingUrl: "",
     // Optional extra line, for example where to find us inside the building.
     note: "",
