@@ -14,3 +14,16 @@ export function bookingUrl(reference) {
   if (reference) u.searchParams.set("a1", reference);
   return u.toString();
 }
+
+// GetYourRefund (Code for America) partner link for filing online, for example
+// "https://www.getyourrefund.org/en/...". When it's set, every "File online" button on the site goes there, the
+// "Book an Appointment" link leaves the footer, and our own intake (/intake) stays online only as a backup.
+// While it's "", "File online" uses our own intake and video appointment, as before.
+export const GETYOURREFUND_URL = "";
+
+export const usesGetYourRefund = Boolean(GETYOURREFUND_URL);
+
+// Where "File online" goes, and whether it leaves our site.
+export const ONLINE_START = usesGetYourRefund
+  ? { href: GETYOURREFUND_URL, external: true }
+  : { href: "/intake", external: false };

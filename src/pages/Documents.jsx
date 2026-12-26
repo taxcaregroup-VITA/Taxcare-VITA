@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Check } from "lucide-react";
+import { usesGetYourRefund } from "../config";
 
 const groups = [
   {
@@ -44,7 +45,7 @@ export default function Documents() {
       <div className="space-y-3">
         <h1 className="text-3xl md:text-4xl font-extrabold">What to Have Ready</h1>
         <p className="text-lg text-gray-700">
-          Have your photo ID and Social Security cards or ITIN letters ready for your video appointment. After the appointment, you'll upload the rest in our secure portal. Having everything at once is the fastest way to get your return filed.
+          Have these ready whether you file online or in person. Online, you'll upload a clear photo of each one. In person, bring the originals: we scan them and hand them right back. Having everything at once is the fastest way to get your return filed.
         </p>
       </div>
 
@@ -68,8 +69,10 @@ export default function Documents() {
         <div className="rounded-2xl bg-emerald-50 border border-emerald-100 p-6 space-y-2">
           <h2 className="text-lg font-semibold text-emerald-900">Uploading your documents</h2>
           <p className="text-emerald-900">
-            After your appointment, take clear photos or scans of each document and upload them in the TaxSlayer portal.
-            Please don't email or text your documents to us.
+            {usesGetYourRefund
+              ? "If you file online, upload clear photos of each document in GetYourRefund. "
+              : "If you file online, take clear photos or scans of each document after your appointment and upload them in the TaxSlayer portal. "}
+            If you come in person, we scan them for you. Please don't email or text your documents to us.
           </p>
         </div>
       )}

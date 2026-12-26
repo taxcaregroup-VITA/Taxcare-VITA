@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
+import FileOnlineLink from "../components/FileOnlineLink";
 import { Check } from "lucide-react";
 import LocationCard from "../components/LocationCard";
 import { activeLocations } from "../data/locations";
 import { SITE_LOCATOR } from "../data/site";
 
 const visit = [
+  "Check in at our table. If you joined the line or booked a time online, just give us your name.",
   "A volunteer checks your photo ID and the Social Security cards or ITIN letters for everyone on your return.",
-  "You sign the IRS consent form for drop-off service and fill out the IRS intake form with the volunteer.",
-  "We help you set up your secure TaxSlayer account on your phone, then scan your tax documents into it.",
-  "You take all your original documents home with you. We don't keep any paper.",
-  "An IRS-certified volunteer prepares your return. You review and sign it online or back at the location.",
+  "You fill out the IRS intake form and sign the IRS consent form for drop-off service.",
+  "We scan your tax documents into our secure system, and you take all your originals home. We don't keep any paper.",
+  "An IRS-certified volunteer prepares your return and a second volunteer checks it. We contact you to review and sign, then we e-file it.",
 ];
 
 export default function Locations() {
@@ -67,9 +68,9 @@ export default function Locations() {
       </section>
 
       <div className="flex flex-wrap gap-3">
-        <Link to="/get-started" className="inline-flex bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-700">
+        <FileOnlineLink className="inline-flex bg-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-emerald-700">
           File online instead
-        </Link>
+        </FileOnlineLink>
         <Link to="/" className="inline-flex px-6 py-3 rounded-lg border border-gray-300 font-semibold hover:bg-gray-50">
           Go Home
         </Link>

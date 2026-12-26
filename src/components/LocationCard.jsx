@@ -1,5 +1,5 @@
 import { MapPin, Clock, CalendarDays } from "lucide-react";
-import { mapLink, visitText } from "../data/locations";
+import { mapLink, visitText, visitsFor } from "../data/locations";
 
 export default function LocationCard({ loc }) {
   return (
@@ -34,13 +34,27 @@ export default function LocationCard({ loc }) {
           {loc.season && <p className="text-sm text-gray-500">{loc.season}</p>}
         </div>
       </div>
-      {visitText[loc.visits] && (
+      {visitText[visitsFor(loc)] && (
         <div className="flex gap-3 text-gray-700">
           <CalendarDays className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" aria-hidden="true" />
-          <p>{visitText[loc.visits]}</p>
+          <p>{visitText[visitsFor(loc)]}</p>
         </div>
       )}
       {loc.note && <p className="text-sm text-gray-600">{loc.note}</p>}
+      {(loc.queueUrl || loc.bookingUrl) && (
+        <div className="flex flex-wrap gap-3 pt-1">
+          {loc.queueUrl && (
+            <a href={loc.queueUrl} target="_blank" rel="noreferrer" className="inline-flex bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-emerald-700">
+              Join the line
+            </a>
+          )}
+          {loc.bookingUrl && (
+            <a href={loc.bookingUrl} target="_blank" rel="noreferrer" className="inline-flex px-5 py-2.5 rounded-lg border border-emerald-600 text-emerald-800 font-semibold hover:bg-emerald-50">
+              Book a drop-off time
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }

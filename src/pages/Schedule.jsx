@@ -52,7 +52,7 @@ export default function Schedule() {
       )}
 
       <p className="text-gray-700">
-        Don't have a reference number yet? <Link to="/get-started" className="underline text-emerald-800">Start your intake</Link>. It takes about 15 minutes.
+        Don't have a reference number yet? <Link to="/intake" className="underline text-emerald-800">Start your intake</Link>. It takes about 15 minutes.
       </p>
     </div>
   );

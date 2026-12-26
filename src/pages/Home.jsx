@@ -12,7 +12,7 @@ const LOCATOR = "https://freetaxassistance.for.irs.gov/s/sitelocator";
 const features = [
   { icon: Shield, title: "100% Free Service", text: "No hidden fees. Ever.", tile: "bg-emerald-100 text-emerald-700" },
   { icon: Award, title: "IRS-Certified Volunteers", text: "Trained professionals you can trust", tile: "bg-blue-100 text-blue-700" },
-  { icon: Monitor, title: "Virtual Preparation", text: "Complete everything from home", tile: "bg-purple-100 text-purple-700" },
+  { icon: Monitor, title: "Online or In Person", text: "File from home, or drop off with us", tile: "bg-purple-100 text-purple-700" },
   { icon: Lock, title: "Secure & Private", text: "Your data is protected", tile: "bg-amber-100 text-amber-700" },
 ];
 
@@ -24,9 +24,9 @@ const eligibility = [
 ];
 
 const steps = [
-  { title: "Answer a few questions", text: "Complete the IRS intake form online. It takes about 15 minutes." },
-  { title: "We confirm we can help", text: "Your answers are checked right away against what our volunteers are certified to prepare." },
-  { title: "Finish in person or online", text: "Drop off at our location, or meet a volunteer by video. An IRS-certified volunteer prepares your return and reviews it with you." },
+  { title: "Choose how to file", text: "Online from home on your phone or computer, or in person at our location." },
+  { title: "Share your documents securely", text: "Upload photos of your documents online, or bring them in. We scan them and hand your originals back." },
+  { title: "We prepare and file your return", text: "An IRS-certified volunteer prepares it, a second volunteer checks it, and you review and sign before we e-file." },
 ];
 
 // Hero photo: Unsplash (free to use under the Unsplash License), served from Unsplash's image CDN.
@@ -41,7 +41,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-20 md:py-28 grid gap-12 lg:grid-cols-2 items-center">
           <div className="space-y-6">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight tracking-tight">
-              Free Tax Help From Home
+              Free Tax Help, Online or In Person
             </h1>
             <p className="text-lg md:text-2xl text-emerald-50/90 max-w-xl">
               Get your taxes done by IRS-certified volunteers — 100% free for households earning about {INCOME_GUIDELINE} or less
@@ -117,7 +117,7 @@ export default function Home() {
             ))}
           </div>
           <p className="text-center text-gray-600 mt-10">
-            Not sure if your return qualifies? Start the intake — we'll tell you right away.
+            Not sure if your return qualifies? Get started and we'll let you know.
           </p>
         </div>
       </section>

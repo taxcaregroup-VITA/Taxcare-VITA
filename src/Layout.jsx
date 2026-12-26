@@ -1,4 +1,5 @@
 import { activeLocations } from "./data/locations";
+import { usesGetYourRefund } from "./config";
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -84,7 +85,7 @@ export default function Layout({ children }) {
           </div>
           <nav className="space-y-2 text-sm" aria-label="Footer">
             <p className="font-semibold text-white">Explore</p>
-            {[...navItems, { name: "Get Started", to: "/get-started" }, { name: "What to Have Ready", to: "/documents" }, { name: "Book an Appointment", to: "/schedule" }, { name: "Get Help In Person", to: "/locations" }, { name: "Your Rights", to: "/rights" }, { name: "Privacy Policy", to: "/privacy" }].map((item) => (
+            {[...navItems, { name: "Get Started", to: "/get-started" }, { name: "What to Have Ready", to: "/documents" }, ...(usesGetYourRefund ? [] : [{ name: "Book an Appointment", to: "/schedule" }]), { name: "Get Help In Person", to: "/locations" }, { name: "Your Rights", to: "/rights" }, { name: "Privacy Policy", to: "/privacy" }].map((item) => (
               <Link key={item.to} to={item.to} className="block text-emerald-100/80 hover:text-white">
                 {item.name}
               </Link>
