@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
+import { activeLocations } from "../data/locations";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "", website: "" });
@@ -26,10 +28,28 @@ export default function Contact() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-6">
       <h1 className="text-3xl md:text-4xl font-extrabold">Contact Us</h1>
-      <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5 max-w-xl">
-        <h2 className="font-semibold text-emerald-900">Hours</h2>
-        <p className="text-emerald-900">Monday – Thursday, 9:00 a.m. – 6:00 p.m. Eastern Time</p>
-        <p className="text-sm text-emerald-800 mt-1">Messages sent outside these hours are answered the next business day.</p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
+          <h2 className="font-semibold text-emerald-900">Questions?</h2>
+          <p className="text-emerald-900">
+            Email <a href="mailto:info@taxcaregroup.org" className="underline">info@taxcaregroup.org</a> or use the form below.
+          </p>
+          <p className="text-sm text-emerald-800 mt-1">We reply within 1–2 business days, Monday through Friday.</p>
+        </div>
+        {activeLocations().map((loc) => (
+          <div key={loc.id} className="rounded-xl border border-gray-100 bg-white shadow-sm p-5">
+            <h2 className="font-semibold text-gray-900">Visit us in person</h2>
+            <p className="text-gray-700">{loc.name}, {loc.address.join(", ")}</p>
+            {loc.schedule.length ? (
+              loc.schedule.map((s) => (
+                <p key={s.days} className="text-sm text-gray-600">{s.days}: {s.hours}</p>
+              ))
+            ) : (
+              <p className="text-sm text-gray-600">Days and hours coming soon.</p>
+            )}
+            <Link to="/locations" className="text-sm underline text-emerald-800">What to expect</Link>
+          </div>
+        ))}
       </div>
       {state === "sent" ? (
         <p role="status" className="rounded-xl bg-emerald-50 border border-emerald-100 p-5 text-emerald-900">
