@@ -4,6 +4,10 @@
 // qualifying taxpayers", reviewed 19-Oct-2026). The IRS sets no hard limit; sites may set their own.
 export const INCOME_GUIDELINE = "$70,244";
 
+// TaxCare Group phone (Google Voice). Shown on the Contact page, FAQ and footer, and printed on Form 14446.
+export const PHONE = "(770) 847-6746";
+export const PHONE_HREF = "tel:+17708476746";
+
 export const SITE_LOCATOR = "https://freetaxassistance.for.irs.gov/s/sitelocator";
 export const VOLTAX_EMAIL = "ts.voltax@irs.gov"; // as printed on Form 13614-C (Rev. 10-2026)
 export const CIVIL_RIGHTS = {
@@ -20,5 +24,5 @@ export const SITE_14446 = {
   sidn: "S15010003", // Site Identification Number from the SPEC territory office
   coordinator: "Djoko Ebama",
   contactName: "Djoko Ebama",
-  contactPhone: "",
+  contactPhone: "(770) 847-6746",
 };
