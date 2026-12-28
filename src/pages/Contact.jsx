@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { activeLocations } from "../data/locations";
+import { PHONE, PHONE_HREF } from "../data/site";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "", website: "" });
@@ -32,9 +33,10 @@ export default function Contact() {
         <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-5">
           <h2 className="font-semibold text-emerald-900">Questions?</h2>
           <p className="text-emerald-900">
-            Email <a href="mailto:info@taxcaregroup.org" className="underline">info@taxcaregroup.org</a> or use the form below.
+            Email <a href="mailto:info@taxcaregroup.org" className="underline">info@taxcaregroup.org</a>, call or text{" "}
+            <a href={PHONE_HREF} className="underline whitespace-nowrap">{PHONE}</a>, or use the form below.
           </p>
-          <p className="text-sm text-emerald-800 mt-1">We reply within 1–2 business days, Monday through Friday.</p>
+          <p className="text-sm text-emerald-800 mt-1">If we miss your call, leave a message. We reply within 1–2 business days, Monday through Friday.</p>
         </div>
         {activeLocations().map((loc) => (
           <div key={loc.id} className="rounded-xl border border-gray-100 bg-white shadow-sm p-5">

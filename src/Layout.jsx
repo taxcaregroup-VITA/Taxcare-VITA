@@ -1,5 +1,6 @@
 import { activeLocations } from "./data/locations";
 import { usesGetYourRefund } from "./config";
+import { PHONE, PHONE_HREF } from "./data/site";
 import { Link, NavLink } from "react-router-dom";
 import { useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
@@ -101,6 +102,9 @@ export default function Layout({ children }) {
             <a href="https://freetaxassistance.for.irs.gov/s/sitelocator" target="_blank" rel="noreferrer" className="block text-emerald-100/80 hover:text-white underline">
               Find an IRS free tax help site near you
             </a>
+            <p className="font-semibold text-white pt-3">Contact us</p>
+            <a href={PHONE_HREF} className="block text-emerald-100/80 hover:text-white">{PHONE}</a>
+            <a href="mailto:info@taxcaregroup.org" className="block text-emerald-100/80 hover:text-white">info@taxcaregroup.org</a>
           </div>
         </div>
         <div className="border-t border-emerald-900">

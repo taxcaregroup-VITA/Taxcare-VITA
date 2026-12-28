@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { INCOME_GUIDELINE, SITE_LOCATOR } from "../data/site";
+import { INCOME_GUIDELINE, SITE_LOCATOR, PHONE, PHONE_HREF } from "../data/site";
 import { usesGetYourRefund } from "../config";
 import { activeLocations, visitText, visitsFor } from "../data/locations";
 
@@ -64,7 +64,7 @@ const faqs = [
   },
   {
     q: "How do I reach you?",
-    a: <>Email <a href="mailto:info@taxcaregroup.org" className="underline text-emerald-800">info@taxcaregroup.org</a> or use our <Link to="/contact" className="underline text-emerald-800">contact form</Link>. We reply within 1–2 business days, Monday through Friday. Please don't send tax documents or Social Security numbers by email.</>,
+    a: <>Email <a href="mailto:info@taxcaregroup.org" className="underline text-emerald-800">info@taxcaregroup.org</a> call or text <a href={PHONE_HREF} className="underline text-emerald-800 whitespace-nowrap">{PHONE}</a>, or use our <Link to="/contact" className="underline text-emerald-800">contact form</Link>. If we miss your call, leave a message. We reply within 1–2 business days, Monday through Friday. Please don't send tax documents or Social Security numbers by email.</>,
   },
   {
     q: "How is my information protected?",
