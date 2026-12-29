@@ -8,8 +8,8 @@ import { SITE_LOCATOR } from "../data/site";
 const checkIn = (locs) => {
   const line = locs.some((l) => l.queueUrl);
   const booking = locs.some((l) => l.bookingUrl);
-  if (line && booking) return "Check in when you arrive: join the line on your phone by scanning the QR code at our table, or give us your name if you booked a time. We'll let you know when it's your turn.";
-  if (line) return "Check in when you arrive: join the line on your phone by scanning the QR code at our table, or ask a volunteer to add you. We'll let you know when it's your turn.";
+  if (line && booking) return "Check in: join the line on your phone (from home during our hours, or by scanning the QR code at our table), or give us your name if you booked a time. We'll let you know when it's your turn.";
+  if (line) return "Check in: join the line on your phone (from home during our hours, or by scanning the QR code at our table), or ask a volunteer to add you. We'll let you know when it's your turn.";
   if (booking) return "Check in at our table. If you booked a time, just give us your name.";
   return "Check in at our table when you arrive.";
 };
@@ -17,7 +17,7 @@ const checkIn = (locs) => {
 const visitSteps = (locs) => [
   checkIn(locs),
   "A volunteer checks your photo ID and the Social Security cards or ITIN letters for everyone on your return.",
-  "You fill out the IRS intake form and sign the IRS consent form for drop-off service.",
+  "Save time by filling out the IRS intake form on your phone before you come or while you wait. You can also fill it out on paper. A volunteer goes over your answers with you, and you sign the IRS consent form for drop-off service.",
   "We scan your tax documents into our secure system, and you take all your originals home. We don't keep any paper.",
   "An IRS-certified volunteer prepares your return and a second volunteer checks it. We contact you to review and sign, then we e-file it.",
 ];

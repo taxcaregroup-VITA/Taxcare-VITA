@@ -52,7 +52,8 @@ const faqs = [
             <>
               {visitText[visitsFor(locations[0])] || "Walk-ins are welcome during our hours."}{" "}
               {locations.some((l) => l.queueUrl) &&
-                "When you arrive, scan the QR code at our table to join the line on your phone, and we'll let you know when it's your turn."}
+                "During our hours, join the line on your phone from home or by scanning the QR code at our table, and we'll let you know when it's your turn."}{" "}
+              You can save time by <a href="/intake" className="underline text-emerald-800">filling out your intake form</a> before you come or while you wait.
             </>
           ),
         },
