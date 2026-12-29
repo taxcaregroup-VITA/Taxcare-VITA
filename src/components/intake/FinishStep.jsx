@@ -38,9 +38,9 @@ export default function FinishStep({ formData, onEdit }) {
   const [downloading14446, setDownloading14446] = useState(false);
   const locations = activeLocations();
   // How the taxpayer will finish: "in-person" (drop off at a location) or "online" (video call + portal).
-  // This intake is now the online path (people who want to come in person choose that on Get Started), so the
-  // in-person choice is off. Set OFFER_IN_PERSON_CHOICE to true to ask again at the end of the intake.
-  const OFFER_IN_PERSON_CHOICE = false;
+  // Walk-ins can fill out this intake on their phone before they come or while they wait in line, so the end of the
+  // intake asks how they'll finish. Set OFFER_IN_PERSON_CHOICE to false to make this intake online-only.
+  const OFFER_IN_PERSON_CHOICE = true;
   const askFinishBy = OFFER_IN_PERSON_CHOICE && locations.length > 0;
   const [finishBy, setFinishBy] = useState(askFinishBy ? "" : "online");
   const p = formData.personal || {};
@@ -154,6 +154,9 @@ export default function FinishStep({ formData, onEdit }) {
         <p className="text-gray-700">
           Your reference number is <strong className="font-mono">{state.reference}</strong>. Bring it with you, on your phone or written down.
         </p>
+        <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
+          <strong>Already at the library?</strong> Keep your place in line. When it's your turn, show this reference number to the volunteer.
+        </p>
         <div className={`grid gap-4 ${locations.length > 1 ? "md:grid-cols-2" : ""}`}>
           {locations.map((loc) => (
             <LocationCard key={loc.id} loc={loc} />
@@ -170,9 +173,9 @@ export default function FinishStep({ formData, onEdit }) {
           <p><strong>What happens next:</strong></p>
           <ol className="list-decimal ml-6 space-y-2">
             <li>At your visit, a volunteer checks your ID, goes over your answers with you, and has you sign Form 14446, the IRS consent form for drop-off service.</li>
-            <li>We help you set up your secure TaxSlayer account on your phone and scan your documents into it. You take your originals home.</li>
+            <li>We scan your documents into our secure tax software, and you take all your originals home.</li>
             <li>A volunteer prepares your return, and a second volunteer reviews it.</li>
-            <li>You review and sign your return in the portal, or come back to sign in person, and we e-file it.</li>
+            <li>We send you an invitation to our secure portal, where you review and sign your return. You can also come back to sign in person. Then we e-file it.</li>
           </ol>
           <p className="text-sm">
             Can't make it in person after all? <a href="/contact" className="underline text-emerald-800">Contact us</a> with your reference number and we'll set up an online appointment instead.
@@ -280,7 +283,7 @@ export default function FinishStep({ formData, onEdit }) {
                 {
                   value: "in-person",
                   title: `In person at ${locations.map((l) => l.name).join(" or ")}`,
-                  text: "Bring your ID and documents. A volunteer checks your ID, scans your documents, and you take your originals home.",
+                  text: "Coming in, or already here waiting in line? A volunteer checks your ID, scans your documents, and you take your originals home.",
                 },
                 {
                   value: "online",

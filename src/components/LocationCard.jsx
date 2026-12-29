@@ -41,13 +41,16 @@ export default function LocationCard({ loc }) {
         </div>
       )}
       {loc.note && <p className="text-sm text-gray-600">{loc.note}</p>}
-      {(loc.queueUrl || loc.bookingUrl) && (
+      {/* Buttons: walk-in line, intake form, booking (each hidden until its link is set, except the form) */ (
         <div className="flex flex-wrap gap-3 pt-1">
           {loc.queueUrl && (
             <a href={loc.queueUrl} target="_blank" rel="noreferrer" className="inline-flex bg-emerald-600 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-emerald-700">
               Join the line
             </a>
           )}
+          <a href="/intake" className="inline-flex px-5 py-2.5 rounded-lg border border-emerald-600 text-emerald-800 font-semibold hover:bg-emerald-50">
+            Fill out your form
+          </a>
           {loc.bookingUrl && (
             <a href={loc.bookingUrl} target="_blank" rel="noreferrer" className="inline-flex px-5 py-2.5 rounded-lg border border-emerald-600 text-emerald-800 font-semibold hover:bg-emerald-50">
               Book a drop-off time
