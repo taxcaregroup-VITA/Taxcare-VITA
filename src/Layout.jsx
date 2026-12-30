@@ -1,8 +1,8 @@
 import { activeLocations } from "./data/locations";
 import { usesGetYourRefund } from "./config";
 import { PHONE, PHONE_HREF } from "./data/site";
-import { Link, NavLink } from "react-router-dom";
-import { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const navItems = [
@@ -13,6 +13,12 @@ const navItems = [
 ];
 
 export default function Layout({ children }) {
+  // Open every new page at the top (links in the footer otherwise land halfway down the next page).
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
   const [open, setOpen] = useState(false);
 
   return (
