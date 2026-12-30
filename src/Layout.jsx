@@ -1,8 +1,7 @@
 import { activeLocations } from "./data/locations";
-import { usesGetYourRefund } from "./config";
 import { PHONE, PHONE_HREF } from "./data/site";
-import { Link, NavLink } from "react-router-dom";
-import { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const navItems = [
@@ -12,7 +11,26 @@ const navItems = [
   { name: "FAQ", to: "/faq" },
 ];
 
+// Footer links. Home is left out (the logo above links home), and so is the video booking page: people reach it
+// from the end of the online intake, after they've filled out their form.
+const footerItems = [
+  { name: "Get Started", to: "/get-started" },
+  { name: "Get Help In Person", to: "/locations" },
+  { name: "What to Have Ready", to: "/documents" },
+  { name: "FAQ", to: "/faq" },
+  { name: "About Us", to: "/about" },
+  { name: "Contact", to: "/contact" },
+  { name: "Your Rights", to: "/rights" },
+  { name: "Privacy Policy", to: "/privacy" },
+];
+
 export default function Layout({ children }) {
+  // Open every new page at the top (links in the footer otherwise land halfway down the next page).
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
+
   const [open, setOpen] = useState(false);
 
   return (
@@ -86,7 +104,7 @@ export default function Layout({ children }) {
           </div>
           <nav className="space-y-2 text-sm" aria-label="Footer">
             <p className="font-semibold text-white">Explore</p>
-            {[...navItems, { name: "Get Started", to: "/get-started" }, { name: "What to Have Ready", to: "/documents" }, ...(usesGetYourRefund ? [] : [{ name: "Book an Appointment", to: "/schedule" }]), { name: "Get Help In Person", to: "/locations" }, { name: "Your Rights", to: "/rights" }, { name: "Privacy Policy", to: "/privacy" }].map((item) => (
+            {footerItems.map((item) => (
               <Link key={item.to} to={item.to} className="block text-emerald-100/80 hover:text-white">
                 {item.name}
               </Link>
